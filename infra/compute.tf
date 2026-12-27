@@ -1,8 +1,7 @@
 resource "aws_instance" "app" {
-  for_each              = var.private_subnets
   ami                   = "ami-0c55b159cbfafe1f0"
   instance_type         = "t3.micro"
-  subnet_id             = each.value
+  subnet_id             = var.private_subnet
   vpc_security_group_ids = [ aws_security_group.app_sg.id ]
   iam_instance_profile  = [ aws_iam_instance_profile.ec2_role.name ]
   user_data = file("scripts/user_data_app.sh")
