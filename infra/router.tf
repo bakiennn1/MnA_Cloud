@@ -47,7 +47,6 @@ resource "aws_route_table" "private_route" {
 }
 
 resource "aws_route_table_association" "private_route_assoc" {
-  for_each = var.private_subnets
-  subnet_id = each.value
+  subnet_id = var.private_subnet
   route_table_id = aws_route_table.private_route.id
 }
