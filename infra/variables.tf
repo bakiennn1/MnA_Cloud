@@ -26,10 +26,7 @@ variable "public_subnets" {
   }
 }
 
-variable "private_subnets" {
-  type = map(string)
-  default = {
-    "a" = "10.20.11.0/24"
-    "b" = "10.20.12.0/24"
-  }
+variable "private_subnet" {
+  type = string
+  default = "10.20.11.0/24"
 }
