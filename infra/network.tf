@@ -24,14 +24,13 @@ resource "aws_subnet" "public_subnet" {
 }
 
 resource "aws_subnet" "private_subnet" {
-    for_each = var.private_subnets
 
     vpc_id     = aws_vpc.main
-    cidr_block = each.value
-    availability_zone = "${var.region}${each.key}"
+    cidr_block = var.private_subnet
+    availability_zone = "${var.region}-a"
 
     tags = {
-        Name = "${var.project}-subnet_private-${each.key}"
+        Name = "${var.project}-subnet_private-a"
         Tier = "private"
     }
 }
