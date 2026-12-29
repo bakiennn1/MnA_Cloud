@@ -1,5 +1,5 @@
 resource "aws_security_group" "alb_sg" {
-  name = "${var.project}-alb_sg"
+  name = "${var.project}-alb-sg"
   vpc_id = aws_vpc.main.id
 
   ingress {
@@ -18,7 +18,7 @@ resource "aws_security_group" "alb_sg" {
 }
 
 resource "aws_security_group" "da_sg" {
-  name = "${var.project}-da_sg"
+  name = "${var.project}-da-sg"
   description = "sg untuk prometheus dan grafana"
   vpc_id = aws_vpc.main.id
 
@@ -47,7 +47,7 @@ resource "aws_security_group" "da_sg" {
 }
 
 resource "aws_security_group" "app_sg" {
-  name = "${var.project}-app_sg"
+  name = "${var.project}-app-sg"
   vpc_id = aws_vpc.main.id
 
   ingress {
@@ -61,7 +61,7 @@ resource "aws_security_group" "app_sg" {
     from_port = 9090
     to_port = 9090
     protocol = "tcp"
-    cidr_blocks = [ "10.20.0.0/0" ]
+    cidr_blocks = [ "10.20.0.0/16" ]
   }
 
   egress {
