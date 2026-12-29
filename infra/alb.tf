@@ -1,5 +1,5 @@
 resource "aws_lb_target_group" "target" {
-  name = "${var.project}-lb_target"
+  name = "${var.project}-lb-target"
   port = 80
   protocol = "HTTP"
   vpc_id = aws_vpc.main.id
@@ -14,10 +14,10 @@ resource "aws_lb_target_group" "target" {
 }
 
 resource "aws_lb" "web" {
-  name = "${var.project}-lb_web"
+  name = "${var.project}-lb-web"
   internal = false
   load_balancer_type = "application"
-  security_groups = [ aws_security_group.alb_sg ]
+  security_groups = [ aws_security_group.alb_sg.id ]
   subnets = [ for s in aws_subnet.public_subnet : s.id ]
 
   tags = {
@@ -26,9 +26,8 @@ resource "aws_lb" "web" {
 }
 
 resource "aws_lb_target_group_attachment" "ec2" {
-  for_each = aws_instance.app
   target_group_arn = aws_lb_target_group.target.arn
-  target_id = each.value
+  target_id = aws_instance.app.id
   port = 80
 }
 
