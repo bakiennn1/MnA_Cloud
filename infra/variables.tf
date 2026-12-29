@@ -10,7 +10,7 @@ variable "region" {
 
 variable "project" {
   type = string
-  default = "MnD_Cloud"
+  default = "MnD-Cloud"
 }
 
 variable "cidr" {
