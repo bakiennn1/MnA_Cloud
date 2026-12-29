@@ -12,7 +12,7 @@ resource "aws_vpc" "main" {
 resource "aws_subnet" "public_subnet" {
   for_each = var.public_subnets
 
-  vpc_id     = aws_vpc.main
+  vpc_id     = aws_vpc.main.id
   cidr_block = each.value
   availability_zone = "${var.region}${each.key}"
   map_public_ip_on_launch = true
@@ -25,9 +25,9 @@ resource "aws_subnet" "public_subnet" {
 
 resource "aws_subnet" "private_subnet" {
 
-    vpc_id     = aws_vpc.main
+    vpc_id     = aws_vpc.main.id
     cidr_block = var.private_subnet
-    availability_zone = "${var.region}-a"
+    availability_zone = "${var.region}a"
 
     tags = {
         Name = "${var.project}-subnet_private-a"
@@ -37,6 +37,8 @@ resource "aws_subnet" "private_subnet" {
 
 resource "aws_internet_gateway" "igw" {
     vpc_id = aws_vpc.main.id
-    tags = "${var.project}-gateway"
+    tags = {
+        Name = "${var.project}-gateway"
+    }
 }
 
