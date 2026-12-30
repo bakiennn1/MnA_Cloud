@@ -1,0 +1,21 @@
+global:
+ scrape_interval: 15s
+ evaluation_interval: 15s
+ external_labels:
+   cluster: 'mna_cloud'
+   environment: 'development'
+
+rule_files:
+  - 'rule_files.yml'
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: [ 'localhost:9090' ]
+
+  - job_name: 'node_exporter-mna'
+    static_configs:
+      - targets: [ '10.20.11.0:9090' ]
+        labels:
+          role: "backend"
+          tier: "development"
