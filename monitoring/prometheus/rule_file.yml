@@ -1,0 +1,33 @@
+groups:
+  - name: mna_cloud_infrastructure_alerts
+    rules:
+      - alert: InstanceDown
+        expr: up{job="node_exporter_mna"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          project: mna-cloud
+        annotations:
+          summary: "Server Target {{ $labels.instance }} Mati (DOWN)!"
+          description: "Node Exporter pada {{ $labels.instance }} tidak merespon scrape HTTP Prometheus selama lebih dari 1 menit."
+
+      - alert: HighCpuUsage
+        expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 85
+        for: 5m
+        labels:
+          severity: warning
+          project: mna-cloud
+        annotations:
+          summary: "Beban CPU Tinggi pada {{ $labels.instance }}"
+          description: "Penggunaan CPU rata-rata pada {{ $labels.instance }} terdeteksi sebesar {{ $value | printf \"%.2f\" }}% selama lebih dari 5 menit."
+
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+          project: mna-cloud
+        annotations:
+          summary: "Kapasitas RAM Kritis pada {{ $labels.instance }}"
+          description: "RAM terpakai pada {{ $labels.instance }} telah mencapai {{ $value | printf \"%.2f\" }}%."
+```[cite: 1]
