@@ -30,4 +30,3 @@ groups:
         annotations:
           summary: "Kapasitas RAM Kritis pada {{ $labels.instance }}"
           description: "RAM terpakai pada {{ $labels.instance }} telah mencapai {{ $value | printf \"%.2f\" }}%."
-```[cite: 1]
