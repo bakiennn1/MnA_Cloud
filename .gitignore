@@ -5,5 +5,7 @@
 *.tfplan
 *.hcl
 
+*.txt
+
 # Env
 .env
