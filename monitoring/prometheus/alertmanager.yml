@@ -12,6 +12,6 @@ receivers:
   - name: "discord"
     discord_configs:
       - send_resolved: true
-        webhook_url: "https://discordapp.com/api/webhooks/1524697498088898570/WTSY92QlZZ-tTuF5NOxxpPirL8xnWCkirJCR1vL_RgOb44-xNNZIDmucMlZgfsNeh1L3"
+        webhook_url_file: "discord_webhook.txt"
         title: '{{ template "discord.default.title" . }}'
         message: '{{ template "discord.default.message" . }}'
